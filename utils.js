@@ -123,7 +123,7 @@ function setFooter(text) {
         .then(t => document.querySelector('footer').innerHTML = t)
         .then(() => {
             const project = document.querySelector('title').innerText != 'the myekul project' ? window.location.pathname.split('/')[1] : 'myekul.github.io'
-            fetch(`https://api.github.com/repos/myekul/${project}/commits?path=index.html&page=1&per_page=1`)
+            fetch(`https://api.github.com/repos/myekul/${project}/commits?page=1&per_page=1`)
                 .then(response => response.json())
                 .then(data => {
                     if (data.length > 0) {
